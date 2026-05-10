@@ -1,0 +1,1230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Full Menu — Fayalwan Hotel</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+
+:root {
+  --red-dark:  #5a0000;
+  --red-deep:  #7B0000;
+  --red-rich:  #9B1515;
+  --red-mid:   #C0392B;
+  --red-light: #E74C3C;
+  --red-dim:   rgba(192,57,43,0.08);
+  --red-mid-a: rgba(192,57,43,0.22);
+  --white:     #FFFFFF;
+  --off-white: #FDF8F8;
+  --cream:     #F7EDED;
+  --text-dark: #1a0505;
+  --text-mid:  #3d1010;
+  --text-muted: rgba(26,5,5,0.45);
+  --text-light: rgba(26,5,5,0.65);
+}
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--white);
+  color: var(--text-dark);
+  font-family: 'Inter', sans-serif;
+  overflow-x: hidden;
+}
+img { max-width: 100%; display: block; }
+a { -webkit-tap-highlight-color: transparent; }
+
+/* ── NAVBAR ── */
+.navbar {
+  position: fixed;
+  top: 16px; left: 50%;
+  transform: translateX(-50%);
+  width: 88%;
+  padding: 12px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(255,255,255,0.95);
+  border-radius: 60px;
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  z-index: 1000;
+  border: 1px solid rgba(192,57,43,0.18);
+  box-shadow: 0 8px 40px rgba(192,57,43,0.12);
+}
+.navbar-links { display: flex; gap: 28px; align-items: center; }
+.navbar a {
+  color: var(--text-mid);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  transition: color 0.2s;
+}
+.navbar a:hover { color: var(--red-mid); }
+.nav-brand {
+  font-family: 'Cinzel', serif;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  color: var(--red-deep) !important;
+  text-transform: uppercase;
+}
+.nav-back {
+  background: transparent !important;
+  border: 1.5px solid rgba(192,57,43,0.35) !important;
+  color: var(--red-mid) !important;
+  padding: 8px 18px !important;
+  border-radius: 30px !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  letter-spacing: 1.5px !important;
+  transition: all 0.2s !important;
+}
+.nav-back:hover { background: var(--red-mid) !important; color: var(--white) !important; }
+
+/* ── MENU HERO ── */
+.menu-hero {
+  padding: 140px 8% 80px;
+  background: var(--off-white);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.menu-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 70% 50% at 50% 100%, rgba(192,57,43,0.06) 0%, transparent 65%),
+    radial-gradient(ellipse 40% 40% at 50% 0%, rgba(192,57,43,0.04) 0%, transparent 70%);
+  pointer-events: none;
+}
+.menu-hero-eyebrow {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 18px;
+  color: var(--red-mid);
+  opacity: 0.85;
+  letter-spacing: 3px;
+  margin-bottom: 18px;
+  display: block;
+  animation: fadeUp 0.7s 0.1s both;
+}
+.menu-hero h1 {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(38px, 7vw, 88px);
+  font-weight: 900;
+  letter-spacing: 6px;
+  text-transform: uppercase;
+  color: var(--text-dark);
+  line-height: 1;
+  animation: fadeUp 0.8s 0.2s both;
+}
+.menu-hero h1 span { color: var(--red-mid); }
+.menu-hero-sub {
+  margin-top: 22px;
+  font-size: 13px;
+  color: var(--text-muted);
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  animation: fadeUp 0.8s 0.35s both;
+}
+.menu-hero-divider {
+  width: 60px;
+  height: 2px;
+  background: var(--red-mid);
+  margin: 28px auto 0;
+  opacity: 0.5;
+  border-radius: 2px;
+  animation: fadeUp 0.8s 0.45s both;
+}
+
+/* ── CATEGORY NAV ── */
+.cat-nav {
+  position: sticky;
+  top: 70px;
+  z-index: 90;
+  background: rgba(255,255,255,0.97);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(192,57,43,0.12);
+  padding: 0 8%;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.cat-nav::-webkit-scrollbar { display: none; }
+.cat-nav-inner {
+  display: flex;
+  gap: 0;
+  white-space: nowrap;
+  min-width: max-content;
+}
+.cat-nav-btn {
+  padding: 16px 22px;
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-family: 'Cinzel', serif;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color 0.2s;
+  border-bottom: 2px solid transparent;
+  white-space: nowrap;
+}
+.cat-nav-btn:hover { color: var(--red-mid); }
+.cat-nav-btn.active {
+  color: var(--red-mid);
+  border-bottom-color: var(--red-mid);
+}
+
+/* ── MENU BODY ── */
+.menu-body {
+  padding: 60px 8% 100px;
+  background: var(--white);
+}
+
+/* ── CATEGORY SECTION ── */
+.menu-category {
+  margin-bottom: 80px;
+  scroll-margin-top: 130px;
+}
+.cat-header {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 36px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid rgba(192,57,43,0.12);
+}
+.cat-header-icon {
+  width: 54px; height: 54px;
+  background: var(--red-dim);
+  border: 1px solid rgba(192,57,43,0.2);
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  flex-shrink: 0;
+}
+.cat-header-text h2 {
+  font-family: 'Cinzel', serif;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--red-deep);
+}
+.cat-header-text p {
+  font-size: 12px;
+  color: var(--text-muted);
+  letter-spacing: 1px;
+  margin-top: 4px;
+}
+
+/* ── MENU ITEMS GRID ── */
+.menu-items-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+.menu-item {
+  background: var(--red-dim);
+  border: 1px solid rgba(192,57,43,0.1);
+  border-radius: 14px;
+  padding: 18px 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  transition: all 0.25s;
+}
+.menu-item:hover {
+  background: rgba(192,57,43,0.14);
+  border-color: rgba(192,57,43,0.25);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(192,57,43,0.1);
+}
+.menu-item-left {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  flex: 1;
+  min-width: 0;
+}
+.menu-item-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--red-mid);
+  opacity: 0.45;
+  flex-shrink: 0;
+  margin-top: 6px;
+}
+.menu-item-info { min-width: 0; }
+.menu-item-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--text-dark);
+  line-height: 1.3;
+}
+.menu-item-desc {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 3px;
+  letter-spacing: 0.5px;
+  line-height: 1.4;
+}
+.menu-item-badges {
+  display: flex;
+  gap: 6px;
+  margin-top: 6px;
+  flex-wrap: wrap;
+}
+.badge {
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  border-radius: 20px;
+  font-family: 'Cinzel', serif;
+}
+.badge-must { background: var(--red-mid); color: var(--white); }
+.badge-popular { background: transparent; border: 1px solid rgba(192,57,43,0.4); color: var(--red-mid); }
+.badge-new { background: rgba(0,120,60,0.12); border: 1px solid rgba(0,120,60,0.3); color: #006030; }
+.badge-spicy { background: rgba(200,60,0,0.1); border: 1px solid rgba(200,60,0,0.3); color: #c03c00; }
+
+.menu-item-price {
+  font-family: 'Cinzel', serif;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--red-deep);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.menu-item-price .currency {
+  font-size: 12px;
+  font-weight: 400;
+  opacity: 0.7;
+  vertical-align: super;
+  margin-right: 1px;
+}
+
+/* ── PRICE NOTE ── */
+.price-note {
+  margin-top: 16px;
+  padding: 14px 20px;
+  background: var(--red-dim);
+  border: 1px solid rgba(192,57,43,0.1);
+  border-radius: 10px;
+  font-size: 11.5px;
+  color: var(--text-muted);
+  letter-spacing: 0.5px;
+  line-height: 1.6;
+}
+.price-note strong { color: var(--red-mid); }
+
+/* ── SECTION DIVIDER ── */
+.section-divider {
+  border: none;
+  border-top: 1px solid rgba(192,57,43,0.08);
+  margin: 0 0 80px;
+}
+
+/* ── CTA FOOTER ── */
+.menu-cta {
+  background: var(--off-white);
+  border-top: 1px solid rgba(192,57,43,0.1);
+  padding: 70px 8%;
+  text-align: center;
+}
+.menu-cta h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(28px, 3.5vw, 44px);
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-bottom: 14px;
+  line-height: 1.2;
+}
+.menu-cta h2 span { color: var(--red-mid); }
+.menu-cta p {
+  font-size: 14px;
+  color: var(--text-light);
+  line-height: 1.75;
+  max-width: 500px;
+  margin: 0 auto 36px;
+}
+.cta-btns {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.btn-primary {
+  padding: 14px 36px;
+  background: var(--red-mid);
+  color: var(--white);
+  border-radius: 50px;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  transition: all 0.3s;
+  box-shadow: 0 4px 28px rgba(192,57,43,0.35);
+}
+.btn-primary:hover { background: var(--red-light); transform: translateY(-3px); }
+.btn-outline {
+  padding: 14px 32px;
+  background: transparent;
+  border: 1.5px solid rgba(192,57,43,0.35);
+  color: var(--red-deep);
+  border-radius: 50px;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  transition: all 0.3s;
+}
+.btn-outline:hover { border-color: var(--red-mid); color: var(--red-mid); transform: translateY(-3px); }
+
+/* ── FOOTER ── */
+.footer-mini {
+  background: var(--red-dark);
+  border-top: 1px solid rgba(255,255,255,0.07);
+  padding: 24px 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  font-size: 12px;
+  color: rgba(255,255,255,0.2);
+  letter-spacing: 0.5px;
+  flex-wrap: wrap;
+}
+.footer-mini a { color: rgba(255,255,255,0.2); text-decoration: none; }
+.footer-mini a:hover { color: rgba(255,200,200,0.7); }
+.footer-mini-brand {
+  font-family: 'Cinzel', serif;
+  font-size: 14px;
+  font-weight: 700;
+  color: rgba(255,255,255,0.7);
+  letter-spacing: 3px;
+}
+
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(18px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+
+/* ── MOBILE ── */
+@media (max-width: 900px) {
+  .navbar { width: 94%; padding: 10px 16px; }
+  .navbar-links { display: none; }
+  .menu-hero { padding: 120px 20px 60px; }
+  .menu-body { padding: 40px 20px 80px; }
+  .menu-items-grid { grid-template-columns: 1fr; }
+  .cat-nav { padding: 0 20px; top: 60px; }
+  .cat-nav-btn { padding: 14px 16px; font-size: 9.5px; }
+  .menu-cta { padding: 60px 20px; }
+  .footer-mini { flex-direction: column; text-align: center; padding: 20px; }
+}
+@media (max-width: 540px) {
+  .menu-item { flex-direction: column; align-items: flex-start; gap: 10px; }
+  .menu-item-price { font-size: 15px; }
+}
+
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="navbar-links">
+    <a href="index.html">Home</a>
+    <a href="index.html#about">About</a>
+    <a href="index.html#location">Location</a>
+  </div>
+  <a href="index.html" class="nav-brand">Fayalwan</a>
+  <div class="navbar-links">
+    <a href="index.html" class="nav-back">← Back to Home</a>
+  </div>
+</nav>
+
+<!-- MENU HERO -->
+<section class="menu-hero">
+  <span class="menu-hero-eyebrow">Fayalwan Hotel · Kerala Cuisine</span>
+  <h1>Our <span>Menu</span></h1>
+  <p class="menu-hero-sub">Fresh Every Day &nbsp;·&nbsp; Authentic Kerala Flavours &nbsp;·&nbsp; Honest Prices</p>
+  <div class="menu-hero-divider"></div>
+</section>
+
+<!-- CATEGORY NAV -->
+<nav class="cat-nav" id="cat-nav">
+  <div class="cat-nav-inner">
+    <button class="cat-nav-btn active" onclick="goToCategory('beverages', this)">☕ Beverages</button>
+    <button class="cat-nav-btn" onclick="goToCategory('breakfast', this)">🫓 Breakfast</button>
+    <button class="cat-nav-btn" onclick="goToCategory('curries', this)">🍲 Curries</button>
+    <button class="cat-nav-btn" onclick="goToCategory('snacks', this)">🍟 Snacks</button>
+    <button class="cat-nav-btn" onclick="goToCategory('chicken', this)">🍗 Chicken</button>
+    <button class="cat-nav-btn" onclick="goToCategory('mutton', this)">🥩 Mutton</button>
+    <button class="cat-nav-btn" onclick="goToCategory('egg', this)">🥚 Egg</button>
+    <button class="cat-nav-btn" onclick="goToCategory('biryani', this)">🍛 Biryani &amp; Rice</button>
+    <button class="cat-nav-btn" onclick="goToCategory('fish', this)">🐟 Fish</button>
+  </div>
+</nav>
+
+<!-- MENU BODY -->
+<div class="menu-body">
+
+  <!-- BEVERAGES -->
+  <section class="menu-category" id="beverages">
+    <div class="cat-header">
+      <div class="cat-header-icon">☕</div>
+      <div class="cat-header-text">
+        <h2>Beverages</h2>
+        <p>Start your morning right — hot, fresh and full of flavour</p>
+      </div>
+    </div>
+    <div class="menu-items-grid">
+
+      <div class="menu-item">
+        <div class="menu-item-left">
+          <div class="menu-item-dot"></div>
+          <div class="menu-item-info">
+            <div class="menu-item-name">Tea</div>
+            <div class="menu-item-desc">Classic Kerala-style milk tea</div>
+            <div class="menu-item-badges"><span class="badge badge-popular">Popular</span></div>
+          </div>
+        </div>
+        <div class="menu-item-price"><span class="currency">₹</span>9</div>
+      </div>
+
+      <div class="menu-item">
+        <div class="menu-item-left">
+          <div class="menu-item-dot"></div>
+          <div class="menu-item-info">
+            <div class="menu-item-name">Tea (Parcel)</div>
+            <div class="menu-item-desc">Packed to take away</div>
+          </div>
+        </div>
+        <div class="menu-item-price"><span class="currency">₹</span>10</div>
+      </div>
+
+      <div class="menu-item">
+        <div class="menu-item-left">
+          <div class="menu-item-dot"></div>
+          <div class="menu-item-info">
+            <div class="menu-item-name">Tea (Without Sugar)</div>
+            <div class="menu-item-desc">Plain milk tea, no sugar</div>
+          </div>
+        </div>
+        <div class="menu-item-price"><span class="currency">₹</span>8</div>
+      </div>
+
+      <div class="menu-item">
+        <div class="menu-item-left">
+          <div class="menu-item-dot"></div>
+          <div class="menu-item-info">
+            <div class="menu-item-name">Biriyani Tea</div>
+            <div class="menu-item-desc">Special spiced tea with biriyani flavours</div>
+            <div class="menu-item-badges"><span class="badge badge-must">Special</span></div>
+          </div>
+        </div>
+        <div class="menu-item-price"><span class="currency">₹</span>20</div>
+      </div>
+
+      <div class="menu-item">
+        <div class="menu-item-left">
+          <div class="menu-item-dot"></div>
+          <div class="menu-item-info">
+            <div class="menu-item-name">Black Tea</div>
+            <div class="menu-item-desc">Strong, plain black tea</div>
+          </div>
+        </div>
+        <div class="menu-item-price"><span class="currency">₹</span>6</div>
+      </div>
+
+      <div class="menu-item">
+        <div class="menu-item-left">
+          <div class="menu-item-dot"></div>
+          <div class="menu-item-info">
+            <div class="menu-item-name">Coffee</div>
+            <div class="menu-item-desc">Fresh brewed Kerala coffee</div>
+            <div class="menu-item-badges"><span class="badge badge-popular">Popular</span></div>
+          </div>
+        </div>
+        <div class="menu-item-price"><span class="currency">₹</span>20</div>
+      </div>
+
+      <div class="menu-item">
+        <div class="menu-item-left">
+          <div class="menu-item-dot"></div>
+          <div class="menu-item-info">
+            <div class="menu-item-name">Black Coffee</div>
+            <div class="menu-item-desc">Strong black coffee, no milk</div>
+          </div>
+        </div>
+        <div class="menu-item-price"><span class="currency">₹</span>10</div>
+      </div>
+
+      <div class="menu-item">
+        <div class="menu-item-left">
+          <div class="menu-item-dot"></div>
+          <div class="menu-item-info">
+            <div class="menu-item-name">Loose Milk</div>
+            <div class="menu-item-desc">Fresh plain milk</div>
+          </div>
+        </div>
+        <div class="menu-item-price"><span class="currency">₹</span>7</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- BREAKFAST & BREADS -->
+  <section class="menu-category" id="breakfast">
+    <div class="cat-header">
+      <div class="cat-header-icon">🫓</div>
+      <div class="cat-header-text">
+        <h2>Breakfast &amp; Breads</h2>
+        <p>Freshly made every morning — the heart of a Kerala meal</p>
+      </div>
+    </div>
+    <div class="menu-items-grid">
+
+      <div class="menu-item">
+        <div class="menu-item-left">
+          <div class="menu-item-dot"></div>
+          <div class="menu-item-info">
+            <div class="menu-item-name">Porotta</div>
+            <div class="menu-item-desc">Layered flaky Kerala flatbread</div>
+            <div class="menu-item-badges"><span class="badge badge-must">Must Try</span></div>
+          </div>
+        </div>
+        <div class="menu-item-price"><span class="currency">₹</span>8</div>
+      </div>
+
+      <div class="menu-item">
+        <div class="menu-item-left">
+          <div class="menu-item-dot"></div>
+          <div class="menu-item-info">
+            <div class="menu-item-name">Appam</div>
+            <div class="menu-item-desc">Soft rice hoppers with lacy edges</div>
+            <div class="menu-item-badges"><span class="badge badge-popular">Popular</span></div>
+          </div>
+        </div>
+        <div class="menu-item-price"><span class="currency">₹</span>7</div>
+      </div>
+
+      <div class="menu-item">
+        <div class="menu-item-left">
+          <div class="menu-item-dot"></div>
+          <div class="menu-item-info">
+            <div class="menu-item-name">Idyappam</div>
+            <div class="menu-item-desc">Delicate string hoppers — Kerala classic</div>
+          </div>
+        </div>
+        <div class="menu-item-price"><span class="currency">₹</span>8</div>
+      </div>
+
+      <div class="menu-item">
+        <div class="menu-item-left">
+          <div class="menu-item-dot"></div>
+          <div class="menu-item-info">
+            <div class="menu-item-name">Aripathiri</div>
+            <div class="menu-item-desc">Soft rice flour flatbread — Malabar style</div>
+          </div>
+        </div>
+        <div class="menu-item-price"><span class="currency">₹</span>8</div>
+      </div>
+
+      <div class="menu-item">
+        <div class="menu-item-left">
+          <div class="menu-item-dot"></div>
+          <div class="menu-item-info">
+            <div class="menu-item-name">Chappathi</div>
+            <div class="menu-item-desc">Whole wheat flatbread, freshly made</div>
+          </div>
+        </div>
+        <div class="menu-item-price"><span class="currency">₹</span>8</div>
+      </div>
+
+      <div class="menu-item">
+        <div class="menu-item-left">
+          <div class="menu-item-dot"></div>
+          <div class="menu-item-info">
+            <div class="menu-item-name">Idally</div>
+            <div class="menu-item-desc">Soft steamed rice cakes</div>
+          </div>
+        </div>
+        <div class="menu-item-price"><span class="currency">₹</span>7</div>
+      </div>
+
+      <div class="menu-item">
+        <div class="menu-item-left">
+          <div class="menu-item-dot"></div>
+          <div class="menu-item-info">
+            <div class="menu-item-name">Dosa</div>
+            <div class="menu-item-desc">Crispy rice and lentil crepe</div>
+            <div class="menu-item-badges"><span class="badge badge-popular">Popular</span></div>
+          </div>
+        </div>
+        <div class="menu-item-price"><span class="currency">₹</span>8</div>
+      </div>
+
+      <div class="menu-item">
+        <div class="menu-item-left">
+          <div class="menu-item-dot"></div>
+          <div class="menu-item-info">
+            <div class="menu-item-name">Masala Dosa</div>
+            <div class="menu-item-desc">Crispy dosa filled with spiced potato</div>
+            <div class="menu-item-badges"><span class="badge badge-popular">Popular</span></div>
+          </div>
+        </div>
+        <div class="menu-item-price"><span class="currency">₹</span>45</div>
+      </div>
+
+      <div class="menu-item">
+        <div class="menu-item-left">
+          <div class="menu-item-dot"></div>
+          <div class="menu-item-info">
+            <div class="menu-item-name">Special Sada Dosa</div>
+            <div class="menu-item-desc">Our special plain dosa</div>
+          </div>
+        </div>
+        <div class="menu-item-price"><span class="currency">₹</span>20</div>
+      </div>
+
+      <div class="menu-item">
+        <div class="menu-item-left">
+          <div class="menu-item-dot"></div>
+          <div class="menu-item-info">
+            <div class="menu-item-name">Sada Dosa (2 pcs)</div>
+            <div class="menu-item-desc">Two plain dosas</div>
+          </div>
+        </div>
+        <div class="menu-item-price"><span class="currency">₹</span>40</div>
+      </div>
+
+      <div class="menu-item">
+        <div class="menu-item-left">
+          <div class="menu-item-dot"></div>
+          <div class="menu-item-info">
+            <div class="menu-item-name">Gheerost Dosa</div>
+            <div class="menu-item-desc">Dosa roasted and finished with ghee</div>
+            <div class="menu-item-badges"><span class="badge badge-must">Special</span></div>
+          </div>
+        </div>
+        <div class="menu-item-price"><span class="currency">₹</span>40</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CURRIES & SIDES -->
+  <section class="menu-category" id="curries">
+    <div class="cat-header">
+      <div class="cat-header-icon">🍲</div>
+      <div class="cat-header-text">
+        <h2>Curries &amp; Sides</h2>
+        <p>The perfect partners to your bread and rice</p>
+      </div>
+    </div>
+    <div class="menu-items-grid">
+
+      <div class="menu-item">
+        <div class="menu-item-left">
+          <div class="menu-item-dot"></div>
+          <div class="menu-item-info">
+            <div class="menu-item-name">Pottato Curry</div>
+            <div class="menu-item-desc">Spiced potato curry — pairs perfectly with porotta</div>
+            <div class="menu-item-badges"><span class="badge badge-popular">Popular</span></div>
+          </div>
+        </div>
+        <div class="menu-item-price"><span class="currency">₹</span>30</div>
+      </div>
+
+      <div class="menu-item">
+        <div class="menu-item-left">
+          <div class="menu-item-dot"></div>
+          <div class="menu-item-info">
+            <div class="menu-item-name">Kadala Curry</div>
+            <div class="menu-item-desc">Black chickpea curry in coconut masala</div>
+            <div class="menu-item-badges"><span class="badge badge-popular">Popular</span></div>
+          </div>
+        </div>
+        <div class="menu-item-price"><span class="currency">₹</span>30</div>
+      </div>
+
+      <div class="menu-item">
+        <div class="menu-item-left">
+          <div class="menu-item-dot"></div>
+          <div class="menu-item-info">
+            <div class="menu-item-name">Vegetable Curry</div>
+            <div class="menu-item-desc">Mixed vegetables in Kerala-style curry</div>
+          </div>
+        </div>
+        <div class="menu-item-price"><span class="currency">₹</span>35</div>
+      </div>
+
+      <div class="menu-item">
+        <div class="menu-item-left">
+          <div class="menu-item-dot"></div>
+          <div class="menu-item-info">
+            <div class="menu-item-name">Greenpeas Masala</div>
+            <div class="menu-item-desc">Green peas in a rich spiced gravy</div>
+          </div>
+        </div>
+        <div class="menu-item-price"><span class="currency">₹</span>30</div>
+      </div>
+
+      <div class="menu-item">
+        <div class="menu-item-left">
+          <div class="menu-item-dot"></div>
+          <div class="menu-item-info">
+            <div class="menu-item-name">Oniyan Curry</div>
+            <div class="menu-item-desc">Sweet onion curry in Kerala style</div>
+          </div>
+        </div>
+        <div class="menu-item-price"><span class="currency">₹</span>25</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SNACKS -->
+  <section class="menu-category" id="snacks">
+    <div class="cat-header">
+      <div class="cat-header-icon">🍟</div>
+      <div class="cat-header-text">
+        <h2>Snacks &amp; Sides</h2>
+        <p>Quick bites freshly fried to order</p>
+      </div>
+    </div>
+    <div class="menu-items-grid">
+
+      <div class="menu-item">
+        <div class="menu-item-left">
+          <div class="menu-item-dot"></div>
+          <div class="menu-item-info">
+            <div class="menu-item-name">Uzhunnuvada</div>
+            <div class="menu-item-desc">Crispy lentil fritters — Kerala tea-time favourite</div>
+            <div class="menu-item-badges"><span class="badge badge-must">Must Try</span></div>
+          </div>
+        </div>
+        <div class="menu-item-price"><span class="currency">₹</span>8</div>
+      </div>
+
+      <div class="menu-item">
+        <div class="menu-item-left">
+          <div class="menu-item-dot"></div>
+          <div class="menu-item-info">
+            <div class="menu-item-name">Parippuvada</div>
+            <div class="menu-item-desc">Fried dal fritters, crispy outside soft inside</div>
+            <div class="menu-item-badges"><span class="badge badge-popular">Popular</span></div>
+          </div>
+        </div>
+        <div class="menu-item-price"><span class="currency">₹</span>8</div>
+      </div>
+
+      <div class="menu-item">
+        <div class="menu-item-left">
+          <div class="menu-item-dot"></div>
+          <div class="menu-item-info">
+            <div class="menu-item-name">Banana Fry</div>
+            <div class="menu-item-desc">Golden fried Kerala banana in batter</div>
+          </div>
+        </div>
+        <div class="menu-item-price"><span class="currency">₹</span>8</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CHICKEN -->
+  <section class="menu-category" id="chicken">
+    <div class="cat-header">
+      <div class="cat-header-icon">🍗</div>
+      <div class="cat-header-text">
+        <h2>Chicken</h2>
+        <p>Freshly prepared, boldly spiced chicken dishes</p>
+      </div>
+    </div>
+    <div class="menu-items-grid">
+
+      <div class="menu-item">
+        <div class="menu-item-left">
+          <div class="menu-item-dot"></div>
+          <div class="menu-item-info">
+            <div class="menu-item-name">Chicken Curry</div>
+            <div class="menu-item-desc">Kerala-style chicken in coconut masala gravy</div>
+            <div class="menu-item-badges"><span class="badge badge-popular">Popular</span></div>
+          </div>
+        </div>
+        <div class="menu-item-price"><span class="currency">₹</span>140</div>
+      </div>
+
+      <div class="menu-item">
+        <div class="menu-item-left">
+          <div class="menu-item-dot"></div>
+          <div class="menu-item-info">
+            <div class="menu-item-name">Chicken Fry (Plate)</div>
+            <div class="menu-item-desc">Crispy Kerala-style fried chicken, served as a plate</div>
+            <div class="menu-item-badges"><span class="badge badge-must">Must Try</span></div>
+          </div>
+        </div>
+        <div class="menu-item-price"><span class="currency">₹</span>150</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- MUTTON -->
+  <section class="menu-category" id="mutton">
+    <div class="cat-header">
+      <div class="cat-header-icon">🥩</div>
+      <div class="cat-header-text">
+        <h2>Mutton</h2>
+        <p>Our pride — bold, rich and cooked to perfection</p>
+      </div>
+    </div>
+    <div class="menu-items-grid">
+
+      <div class="menu-item">
+        <div class="menu-item-left">
+          <div class="menu-item-dot"></div>
+          <div class="menu-item-info">
+            <div class="menu-item-name">Mutton Curry</div>
+            <div class="menu-item-desc">Classic Kerala mutton in rich spiced gravy</div>
+            <div class="menu-item-badges"><span class="badge badge-popular">Popular</span></div>
+          </div>
+        </div>
+        <div class="menu-item-price"><span class="currency">₹</span>190</div>
+      </div>
+
+      <div class="menu-item">
+        <div class="menu-item-left">
+          <div class="menu-item-dot"></div>
+          <div class="menu-item-info">
+            <div class="menu-item-name">Mutton Chaps</div>
+            <div class="menu-item-desc">Slow-cooked mutton chops in bold masala</div>
+            <div class="menu-item-badges"><span class="badge badge-must">Must Try</span></div>
+          </div>
+        </div>
+        <div class="menu-item-price"><span class="currency">₹</span>220</div>
+      </div>
+
+      <div class="menu-item">
+        <div class="menu-item-left">
+          <div class="menu-item-dot"></div>
+          <div class="menu-item-info">
+            <div class="menu-item-name">Mutton Kuruma</div>
+            <div class="menu-item-desc">Creamy coconut milk mutton kuruma</div>
+            <div class="menu-item-badges"><span class="badge badge-popular">Popular</span></div>
+          </div>
+        </div>
+        <div class="menu-item-price"><span class="currency">₹</span>250</div>
+      </div>
+
+      <div class="menu-item">
+        <div class="menu-item-left">
+          <div class="menu-item-dot"></div>
+          <div class="menu-item-info">
+            <div class="menu-item-name">Mutton Special</div>
+            <div class="menu-item-desc">Fayalwan's special mutton preparation</div>
+            <div class="menu-item-badges"><span class="badge badge-must">Signature</span></div>
+          </div>
+        </div>
+        <div class="menu-item-price"><span class="currency">₹</span>190</div>
+      </div>
+
+      <div class="menu-item">
+        <div class="menu-item-left">
+          <div class="menu-item-dot"></div>
+          <div class="menu-item-info">
+            <div class="menu-item-name">Mutton Varutharathadu</div>
+            <div class="menu-item-desc">Kerala dry-roasted mutton with shallots and coconut</div>
+            <div class="menu-item-badges"><span class="badge badge-spicy">Spicy</span></div>
+          </div>
+        </div>
+        <div class="menu-item-price"><span class="currency">₹</span>170</div>
+      </div>
+
+      <div class="menu-item">
+        <div class="menu-item-left">
+          <div class="menu-item-dot"></div>
+          <div class="menu-item-info">
+            <div class="menu-item-name">Mutton Fry</div>
+            <div class="menu-item-desc">Crispy fried mutton with Kerala spice rub</div>
+            <div class="menu-item-badges"><span class="badge badge-spicy">Spicy</span></div>
+          </div>
+        </div>
+        <div class="menu-item-price"><span class="currency">₹</span>240</div>
+      </div>
+
+      <div class="menu-item">
+        <div class="menu-item-left">
+          <div class="menu-item-dot"></div>
+          <div class="menu-item-info">
+            <div class="menu-item-name">Mutton Rost</div>
+            <div class="menu-item-desc">Slow-roasted mutton in dark masala</div>
+            <div class="menu-item-badges"><span class="badge badge-must">Must Try</span></div>
+          </div>
+        </div>
+        <div class="menu-item-price"><span class="currency">₹</span>230</div>
+      </div>
+
+      <div class="menu-item">
+        <div class="menu-item-left">
+          <div class="menu-item-dot"></div>
+          <div class="menu-item-info">
+            <div class="menu-item-name">Mutton Liver Roast</div>
+            <div class="menu-item-desc">Tender mutton liver roasted in spiced masala</div>
+            <div class="menu-item-badges"><span class="badge badge-popular">Popular</span></div>
+          </div>
+        </div>
+        <div class="menu-item-price"><span class="currency">₹</span>190</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- EGG -->
+  <section class="menu-category" id="egg">
+    <div class="cat-header">
+      <div class="cat-header-icon">🥚</div>
+      <div class="cat-header-text">
+        <h2>Egg</h2>
+        <p>Simple, satisfying egg dishes cooked Kerala way</p>
+      </div>
+    </div>
+    <div class="menu-items-grid">
+
+      <div class="menu-item">
+        <div class="menu-item-left">
+          <div class="menu-item-dot"></div>
+          <div class="menu-item-info">
+            <div class="menu-item-name">Egg Roast (Duck)</div>
+            <div class="menu-item-desc">Duck egg roasted in spiced onion masala</div>
+            <div class="menu-item-badges"><span class="badge badge-must">Special</span></div>
+          </div>
+        </div>
+        <div class="menu-item-price"><span class="currency">₹</span>35</div>
+      </div>
+
+      <div class="menu-item">
+        <div class="menu-item-left">
+          <div class="menu-item-dot"></div>
+          <div class="menu-item-info">
+            <div class="menu-item-name">Egg Roast (Chicken)</div>
+            <div class="menu-item-desc">Chicken egg roasted in Kerala spiced gravy</div>
+            <div class="menu-item-badges"><span class="badge badge-popular">Popular</span></div>
+          </div>
+        </div>
+        <div class="menu-item-price"><span class="currency">₹</span>30</div>
+      </div>
+
+      <div class="menu-item">
+        <div class="menu-item-left">
+          <div class="menu-item-dot"></div>
+          <div class="menu-item-info">
+            <div class="menu-item-name">Egg Plain</div>
+            <div class="menu-item-desc">Simple plain egg preparation</div>
+          </div>
+        </div>
+        <div class="menu-item-price"><span class="currency">₹</span>20</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- BIRYANI & RICE -->
+  <section class="menu-category" id="biryani">
+    <div class="cat-header">
+      <div class="cat-header-icon">🍛</div>
+      <div class="cat-header-text">
+        <h2>Biryani &amp; Rice</h2>
+        <p>Our pride — slow-cooked biriyani the authentic way</p>
+      </div>
+    </div>
+    <div class="menu-items-grid">
+
+      <div class="menu-item">
+        <div class="menu-item-left">
+          <div class="menu-item-dot"></div>
+          <div class="menu-item-info">
+            <div class="menu-item-name">Mutton Biriyani</div>
+            <div class="menu-item-desc">Fragrant Kerala-style dum biriyani with tender mutton, raita and pickle</div>
+            <div class="menu-item-badges"><span class="badge badge-must">Must Try</span></div>
+          </div>
+        </div>
+        <div class="menu-item-price"><span class="currency">₹</span>230</div>
+      </div>
+
+      <div class="menu-item">
+        <div class="menu-item-left">
+          <div class="menu-item-dot"></div>
+          <div class="menu-item-info">
+            <div class="menu-item-name">Chicken Biriyani</div>
+            <div class="menu-item-desc">Aromatic rice with Kerala-spiced chicken</div>
+            <div class="menu-item-badges"><span class="badge badge-popular">Popular</span></div>
+          </div>
+        </div>
+        <div class="menu-item-price"><span class="currency">₹</span>175</div>
+      </div>
+
+      <div class="menu-item">
+        <div class="menu-item-left">
+          <div class="menu-item-dot"></div>
+          <div class="menu-item-info">
+            <div class="menu-item-name">Ghee Rice</div>
+            <div class="menu-item-desc">Fragrant basmati rice cooked in ghee with whole spices</div>
+          </div>
+        </div>
+        <div class="menu-item-price"><span class="currency">₹</span>75</div>
+      </div>
+
+      <div class="menu-item">
+        <div class="menu-item-left">
+          <div class="menu-item-dot"></div>
+          <div class="menu-item-info">
+            <div class="menu-item-name">Meals</div>
+            <div class="menu-item-desc">Rice with curries, served as a full meal</div>
+            <div class="menu-item-badges"><span class="badge badge-popular">Popular</span></div>
+          </div>
+        </div>
+        <div class="menu-item-price"><span class="currency">₹</span>70</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FISH -->
+  <section class="menu-category" id="fish">
+    <div class="cat-header">
+      <div class="cat-header-icon">🐟</div>
+      <div class="cat-header-text">
+        <h2>Fish</h2>
+        <p>Fresh catch, cooked the Kerala way</p>
+      </div>
+    </div>
+    <div class="menu-items-grid">
+
+      <div class="menu-item">
+        <div class="menu-item-left">
+          <div class="menu-item-dot"></div>
+          <div class="menu-item-info">
+            <div class="menu-item-name">Fish Curry</div>
+            <div class="menu-item-desc">Classic Kerala fish curry with kudampuli</div>
+            <div class="menu-item-badges"><span class="badge badge-popular">Popular</span></div>
+          </div>
+        </div>
+        <div class="menu-item-price"><span class="currency">₹</span>70</div>
+      </div>
+
+      <div class="menu-item">
+        <div class="menu-item-left">
+          <div class="menu-item-dot"></div>
+          <div class="menu-item-info">
+            <div class="menu-item-name">Special Fish Curry</div>
+            <div class="menu-item-desc">Fayalwan's special preparation with extra spice</div>
+            <div class="menu-item-badges"><span class="badge badge-must">Special</span></div>
+          </div>
+        </div>
+        <div class="menu-item-price"><span class="currency">₹</span>80</div>
+      </div>
+
+      <div class="menu-item">
+        <div class="menu-item-left">
+          <div class="menu-item-dot"></div>
+          <div class="menu-item-info">
+            <div class="menu-item-name">Fish Fry</div>
+            <div class="menu-item-desc">Crispy pan-fried fish with Kerala spice rub</div>
+            <div class="menu-item-badges"><span class="badge badge-popular">Popular</span></div>
+          </div>
+        </div>
+        <div class="menu-item-price"><span class="currency">₹</span>130</div>
+      </div>
+
+    </div>
+    <div class="price-note">
+      <strong>Note:</strong> All prices are inclusive of taxes. Menu items and prices are subject to change without prior notice. For the latest prices, please visit us or contact us directly.
+    </div>
+  </section>
+
+</div>
+
+<!-- CTA -->
+<div class="menu-cta">
+  <h2>Come Taste the <span>Real Kerala</span></h2>
+  <p>Fresh food, honest prices, and the warmth of a true Kerala kitchen — Fayalwan Hotel is open every day. Walk in and enjoy.</p>
+  <div class="cta-btns">
+    <a href="index.html#location" class="btn-primary">Find Us →</a>
+    <a href="index.html" class="btn-outline">← Back to Home</a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer-mini">
+  <span class="footer-mini-brand">Fayalwan Hotel</span>
+  <span>© 2026 Fayalwan Hotel · Authentic Kerala Cuisine</span>
+  <a href="index.html">← Back to Website</a>
+</footer>
+
+<script>
+let scrollingFromClick = false;
+
+function goToCategory(id, btn) {
+  const el = document.getElementById(id);
+  if (!el) return;
+
+  document.querySelectorAll('.cat-nav-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  scrollActiveIntoView(btn);
+
+  scrollingFromClick = true;
+  clearTimeout(window._scrollClickTimer);
+  window._scrollClickTimer = setTimeout(() => { scrollingFromClick = false; }, 800);
+
+  el.scrollIntoView({ behavior: 'smooth' });
+}
+
+function scrollActiveIntoView(btn) {
+  const nav = document.querySelector('.cat-nav');
+  const navRect = nav.getBoundingClientRect();
+  const btnRect = btn.getBoundingClientRect();
+  if (btnRect.left < navRect.left + 20 || btnRect.right > navRect.right - 20) {
+    btn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+  }
+}
+
+const sections = document.querySelectorAll('.menu-category');
+const buttons = document.querySelectorAll('.cat-nav-btn');
+
+const observer = new IntersectionObserver((entries) => {
+  if (scrollingFromClick) return;
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const id = entry.target.id;
+      buttons.forEach(btn => {
+        const isMatch = btn.getAttribute('onclick') === `goToCategory('${id}', this)`;
+        btn.classList.toggle('active', isMatch);
+        if (isMatch) scrollActiveIntoView(btn);
+      });
+    }
+  });
+}, { rootMargin: '-130px 0px -60% 0px', threshold: 0 });
+
+sections.forEach(s => observer.observe(s));
+</script>
+</body>
+</html>
